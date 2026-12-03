@@ -3,9 +3,9 @@ const allMovies = [
   { title: "The Hunger Games: Sunrise on the Reaping", year: 2026, genre: "Sci-Fi", poster: "../Photos/TheHungerGames.jpg" },
   { title: "Parasite", year: 2019, genre: "Thriller", poster: "../Photos/Parasite.jpg" },
   { title: "12 Angry Men", year: 1957, genre: "Drama", poster: "../Photos/12angrymen.jpg" },
-  { title: "Spider-Man: Across the Spider-Verse", year: 2023, genre: "Animation", poster: "../Photos/spiderverse.jpg" },
+  { title: "Spider-Man: Across the Spider-Verse", year: 2023, genre: "Animation", poster: "../Photos/spiderman.jpg" },
   { title: "Godzilla Minus One", year: 2023, genre: "Action", poster: "../Photos/godzilla.jpg" },
-  { title: "Past Lives", year: 2023, genre: "Drama", poster: "../Photos/pastlives.jpg" }
+  { title: "Past Lives", year: 2023, genre: "Drama", poster: "../Photos/PastLives.jpg" }
 ];
 
 // 2. Function to display a list of movies on the page
