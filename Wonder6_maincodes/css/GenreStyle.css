@@ -2,37 +2,153 @@
   box-sizing: border-box;
 }
 
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #f3f4f6;
+  /* Rich dark gradient background with a subtle green/purple ambient glow */
+  background: radial-gradient(circle at 15% 10%, rgba(0, 230, 91, 0.12), transparent 40%),
+              radial-gradient(circle at 85% 20%, rgba(124, 42, 232, 0.15), transparent 45%),
+              linear-gradient(180deg, #0b0e14 0%, #111622 50%, #090b10 100%);
+  min-height: 100vh;
+}
+
+/* Top Navigation Bar */
 .navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 16px;
-  padding: 14px 24px;
-  width: 100%;
+  padding: 16px 32px;
+  background: rgba(15, 19, 28, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  text-transform: uppercase;
 }
 
 .navbar nav {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 12px;
 }
 
+/* Make the top links look like tactile buttons */
+.navbar nav a {
+  text-decoration: none;
+  color: #e5e7eb;
+  background: #1c2230;
+  border: 1px solid #2e3748;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.navbar nav a:hover {
+  background: #283144;
+  border-color: #4b5563;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Highlight the current page button ("Genre") */
+.navbar nav a.active {
+  background: #00e65b;
+  color: #0b0f17;
+  border-color: #00e65b;
+  font-weight: 700;
+  box-shadow: 0 0 14px rgba(0, 230, 91, 0.35);
+}
+
+/* Make "Sign In" stand out as a primary action button */
+.navbar nav a[href*="Login"] {
+  background: #7c2ae8;
+  border-color: #8b3dff;
+  color: #ffffff;
+}
+
+.navbar nav a[href*="Login"]:hover {
+  background: #8b3dff;
+  box-shadow: 0 0 14px rgba(124, 42, 232, 0.45);
+}
+
+/* Main Content Container */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+}
+
+.container h1 {
+  font-size: 2.2rem;
+  margin: 0 0 8px;
+  color: #ffffff;
+}
+
+.subtitle {
+  color: #9ca3af;
+  margin: 0 0 24px;
+  font-size: 1rem;
+}
+
+#genre-heading {
+  font-size: 1.3rem;
+  color: #e5e7eb;
+  margin-bottom: 16px;
+}
+
+/* Genre Filter Buttons */
 .genre-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin: 16px 0 24px;
+  margin: 16px 0 28px;
 }
 
 .genre-btn {
   flex-shrink: 0;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid #2a2f3a;
+  background: #141820;
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
+.genre-btn:hover {
+  background: #1f2633;
+  border-color: #4b5563;
+  transform: translateY(-1px);
+}
+
+.genre-btn.active {
+  background: #00e65b;
+  color: #0b0f17;
+  border-color: #00e65b;
+  font-weight: 700;
+  box-shadow: 0 0 12px rgba(0, 230, 91, 0.3);
+}
+
+/* Movie Grid & Cards */
 .movie-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 20px;
+  gap: 22px;
   margin-top: 20px;
   width: 100%;
 }
@@ -41,9 +157,17 @@
   display: flex;
   flex-direction: column;
   border: 1px solid #2a2f3a;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
   background: #141820;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-5px);
+  border-color: #4b5563;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
 }
 
 .movie-card img {
@@ -54,43 +178,27 @@
 }
 
 .movie-info {
-  padding: 12px;
+  padding: 14px;
   color: #f3f4f6;
 }
 
 .movie-title {
   font-weight: 700;
+  font-size: 1rem;
   margin-bottom: 4px;
+}
+
+.movie-info small {
+  color: #9ca3af;
 }
 
 .genre-badge {
   display: inline-block;
-  margin-top: 6px;
-  padding: 3px 8px;
+  margin-top: 8px;
+  padding: 4px 10px;
   border-radius: 6px;
   font-size: 0.75rem;
+  font-weight: 600;
   background: #232936;
   color: #e5e7eb;
-}
-
-.container {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 24px 32px;
-}
-
-.genre-btn {
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid #2a2f3a;
-  background: #141820;
-  color: #f3f4f6;
-  cursor: pointer;
-}
-
-.genre-btn.active {
-  background: #00e65b;
-  color: #0b0f17;
-  border-color: #00e65b;
-  font-weight: 700;
 }
