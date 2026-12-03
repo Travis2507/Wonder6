@@ -1,205 +1,89 @@
+document.addEventListener("DOMContentLoaded", () => {
+  const authForm = document.getElementById("authForm");
+  const formTitle = document.getElementById("formTitle");
+  const submitBtn = document.getElementById("submitBtn");
+  const switchBtn = document.getElementById("switchBtn");
+  const switchText = document.getElementById("switchText");
+  const confirmBox = document.getElementById("confirmBox");
+  const confirmPassword = document.getElementById("confirmPassword");
+  const loginOptions = document.getElementById("loginOptions");
+  const passwordInput = document.getElementById("password");
+  const emailInput = document.getElementById("email");
+  const authAlert = document.getElementById("authAlert");
 
-// ==============================
-// LOGIN AND SIGN UP
-// ==============================
+  let isSignUp = false;
 
-const formTitle = document.getElementById("formTitle");
+  function showAlert(message, type = "danger") {
+    authAlert.textContent = message;
+    authAlert.className = `alert alert-${type} py-2 px-3 small`;
+  }
 
-const switchText = document.getElementById("switchText");
-const switchBtn = document.getElementById("switchBtn");
+  function clearAlert() {
+    authAlert.className = "alert d-none py-2 px-3 small";
+    authAlert.textContent = "";
+  }
 
-const confirmBox = document.getElementById("confirmBox");
-const confirmPassword = document.getElementById("confirmPassword");
+  // Toggle between Log In and Sign Up
+  switchBtn.addEventListener("click", () => {
+    isSignUp = !isSignUp;
+    clearAlert();
 
-const loginOptions = document.getElementById("loginOptions");
-const submitBtn = document.getElementById("submitBtn");
+    formTitle.textContent = isSignUp ? "SIGN UP" : "LOG IN";
+    submitBtn.textContent = isSignUp ? "CREATE ACCOUNT" : "LOG IN";
+    switchText.textContent = isSignUp ? "Already have an account?" : "Don't have an account?";
+    switchBtn.textContent = isSignUp ? "LOG IN" : "SIGN UP";
 
-const authForm = document.getElementById("authForm");
+    confirmBox.classList.toggle("d-none", !isSignUp);
+    confirmPassword.required = isSignUp;
+    passwordInput.autocomplete = isSignUp ? "new-password" : "current-password";
+    loginOptions.classList.toggle("d-none", isSignUp);
+  });
 
-let isLogin = true;
+  // Show / hide password
+  document.querySelectorAll(".toggle-password").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = document.getElementById(btn.dataset.target);
+      const icon = btn.querySelector("i");
+      const isHidden = target.type === "password";
 
+      target.type = isHidden ? "text" : "password";
+      icon.className = isHidden ? "bi bi-eye-slash" : "bi bi-eye";
+    });
+  });
 
-// SWITCH BETWEEN LOGIN AND SIGN UP
+  // Form validation & submit handling
+  authForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    clearAlert();
 
-switchBtn.addEventListener("click", function () {
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+    const confirm = confirmPassword.value;
 
-    isLogin = !isLogin;
-
-    if (isLogin) {
-
-        // LOGIN MODE
-
-        formTitle.textContent = "LOG IN";
-
-        switchText.textContent =
-            "Don't have an account?";
-
-        switchBtn.textContent = "SIGN UP";
-
-        confirmBox.classList.add("d-none");
-
-        confirmPassword.required = false;
-
-        loginOptions.classList.remove("d-none");
-
-        submitBtn.classList.add("d-none");
-
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showAlert("Please enter a valid email address.");
+      emailInput.focus();
+      return;
     }
 
-    else {
-
-        // SIGN UP MODE
-
-        formTitle.textContent = "SIGN UP";
-
-        switchText.textContent =
-            "Already have an account?";
-
-        switchBtn.textContent = "LOG IN";
-
-        confirmBox.classList.remove("d-none");
-
-        confirmPassword.required = true;
-
-        loginOptions.classList.add("d-none");
-
-        submitBtn.classList.remove("d-none");
-
-        submitBtn.textContent = "CREATE ACCOUNT";
-
+    if (password.length < 6) {
+      showAlert("Password must be at least 6 characters long.");
+      passwordInput.focus();
+      return;
     }
 
+    if (isSignUp && password !== confirm) {
+      showAlert("Passwords do not match.");
+      confirmPassword.focus();
+      return;
+    }
+
+    // Demo feedback (replace with real backend API call when ready)
+    showAlert(
+      isSignUp
+        ? `Account created for ${email}!`
+        : `Welcome back, ${email}!`,
+      "success"
+    );
+  });
 });
-
-
-// ==============================
-// FORM SUBMISSION
-// ==============================
-
-authForm.addEventListener("submit", function (event) {
-
-    event.preventDefault();
-
-    if (!isLogin) {
-
-        const password =
-            document.getElementById("password").value;
-
-        const confirm =
-            confirmPassword.value;
-
-        if (password !== confirm) {
-
-            alert("Passwords do not match!");
-
-            return;
-
-        }
-
-        alert("Sign up form completed!");
-
-    }
-
-    else {
-
-        alert("Login form submitted!");
-
-    }
-
-});
-
-
-// ==============================
-// WEEKLY TRENDING MOVIE
-// ==============================
-
-// Get your API key from:
-// https://www.themoviedb.org/
-
-const API_KEY = "YOUR_TMDB_API_KEY";
-
-
-async function updateMoviePoster() {
-
-    const poster =
-        document.getElementById("moviePoster");
-
-    const title =
-        document.getElementById("movieTitle");
-
-    const rating =
-        document.getElementById("movieRating");
-
-
-    try {
-
-        // FETCH WEEKLY TRENDING MOVIES
-
-        const response = await fetch(
-            `https://api.themoviedb.org/3/trending/movie/week?api_key=${API_KEY}`
-        );
-
-
-        if (!response.ok) {
-
-            throw new Error("Unable to load movies");
-
-        }
-
-
-        const data = await response.json();
-
-
-        // GET THE FIRST TRENDING MOVIE
-
-        const movie = data.results[0];
-
-
-        if (!movie) {
-
-            throw new Error("No movies found");
-
-        }
-
-
-        // UPDATE MOVIE TITLE
-
-        title.textContent = movie.title;
-
-
-        // UPDATE MOVIE POPULARITY
-
-        rating.textContent =
-            "POPULARITY: " + movie.popularity.toFixed(1);
-
-
-        // UPDATE MOVIE POSTER
-
-        if (movie.poster_path) {
-
-            poster.src =
-                "https://image.tmdb.org/t/p/w500" +
-                movie.poster_path;
-
-        }
-
-        poster.alt = movie.title + " movie poster";
-
-    }
-
-    catch (error) {
-
-        console.error(error);
-
-        title.textContent = "MOVIE UNAVAILABLE";
-
-        rating.textContent = "CHECK API CONNECTION";
-
-    }
-
-}
-
-
-// LOAD MOVIE WHEN PAGE OPENS
-
-updateMoviePoster();
