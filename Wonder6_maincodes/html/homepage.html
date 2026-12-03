@@ -1,19 +1,23 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FilmLog</title>
-<link rel="stylesheet" href="styles.css">
-</head><body>
-<header>
-<div class="burger" onclick="nav.classList.toggle('open')"><i></i><i></i><i></i></div>
-<img class="logo" src="logo.png" alt="FilmLog">
-<input id="q" placeholder="Search" oninput="render()">
-<button class="btn" onclick="go('Filter')">FILTER</button>
-<button class="btn" onclick="openLog()">+ LOG</button>
-</header>
-<nav id="nav"></nav>
-<main id="main"></main>
-<dialog id="dlg"></dialog>
-<script src="data.js"></script>
-<script src="app.js"></script>
-</body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wonder6</title>
+  <link rel="stylesheet" href="homepage.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="burger" id="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><i></i><i></i><i></i></button>
+    <div class="logo" role="img" aria-label="FilmLog"></div>
+    <input id="search" type="search" placeholder="Search titles, genres, types" aria-label="Search">
+    <button class="btn" data-go="Filter">Filter</button>
+    <button class="btn" id="logBtn">+ Log</button>
+  </header>
+  <nav id="nav" aria-label="Main"></nav>
+  <main id="main"></main>
+  <dialog id="dlg"></dialog>
+  <script src="data.js"></script>
+  <script src="homepage.js"></script>
+</body>
+</html>
