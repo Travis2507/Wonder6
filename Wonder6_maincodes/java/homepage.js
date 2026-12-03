@@ -1,42 +1,213 @@
-const BD=typeof BACKDROPS!=="undefined"?BACKDROPS:{};
-const F=[];RAW.split("\n").forEach(l=>{const[g,t,r]=l.split("|");r.replace("Steins;Gate","Steins§Gate").split(";").forEach(x=>{const i=x.lastIndexOf(":");const n=x.slice(0,i).replace("§",";");F.push({t:n,y:+x.slice(i+1),g,type:t,mood:MOOD[g],st:ONGOING.includes(n)?"Ongoing":(t=="Movie"||t=="Documentary"?"Completed":"Completed"),id:F.length})})});
-const byT=n=>F.find(f=>f.t==n);
-const TOP=["Inception","The Dark Knight","Parasite","Interstellar","Dune","Oppenheimer","Spirited Away","The Matrix","Breaking Bad","Get Out"].map(byT);
-const GEMS=["Prisoners","It Follows","Past Lives","Pan's Labyrinth","Before Sunrise","Ex Machina","Zodiac","Shaun of the Dead","Princess Mononoke","Free Solo","Moonlight","Heat"].map(byT);
-const HERO=["Dune","Oppenheimer","Spirited Away","Mad Max: Fury Road","The Last of Us","Parasite"].map(byT);
-let view="Home",sel={},hi=0,timer;
-const MENU=["Home","Watchlist","Genre","Types","Updated","Added"];
-const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let WL=store.get("wl",[]),LOGS=store.get("logs",{});
-const hue=s=>[...s].reduce((a,c)=>a*31+c.charCodeAt(0),7)%360;
-const grad=f=>`linear-gradient(150deg,hsl(${hue(f.t)},45%,30%),hsl(${(hue(f.t)+60)%360},50%,12%))`;
-const esc=s=>s.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-function card(f,r){const u=POSTERS[f.t];return `<div class="c" onclick="detail(${f.id})"><div class="p" style="background:${grad(f)}">${u?`<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">`:""}${r?`<div class="badge">TOP ${String(r).padStart(2,"0")}</div>`:""}<span style="position:relative">${u?"":esc(f.t)}</span></div><small>${esc(f.t)} · ${f.y}</small></div>`}
-const row=(t,a,rk)=>a.length?`<h2>${t}</h2><div class="row">${a.map((f,i)=>card(f,rk?i+1:0)).join("")}</div>`:"";
-const grid=(t,a)=>`<h2>${t}</h2>${a.length?`<div class="grid">${a.map(f=>card(f)).join("")}</div>`:'<div class="empty">Nothing here yet.</div>'}`;
-nav.innerHTML=MENU.map(m=>`<button onclick="go('${m}')">${m}</button>`).join("")+`<div class="me"><div class="av">${PROFILE.avatar?`<img src="${esc(PROFILE.avatar)}" alt="">`:esc(PROFILE.name[0])}</div><div><b>${esc(PROFILE.name)}</b><small>${esc(PROFILE.handle)}</small></div><span>•••</span></div>`;
-function go(v){view=v;sel={};nav.classList.remove("open");q.value="";render();scrollTo(0,0)}
-function pick(k,v){sel[k]=sel[k]==v?null:v;render()}
-function chips(k,a){return `<div class="chips">${a.map(x=>`<div class="chip ${sel[k]==x?"on":""}" onclick="pick('${k}','${x.replace(/'/g,"\\'")}')">${x}</div>`).join("")}</div>`}
-const GEN=[...new Set(F.map(f=>f.g))],TYP=[...new Set(F.map(f=>f.type))],MOODS=[...new Set(Object.values(MOOD))];
-function hero(){const f=HERO[hi];return `<div class="hero" style="background-image:${grad(f)}">${(BD[f.t]||POSTERS[f.t])?`<div class="hbg" style="background-image:url('${esc(BD[f.t]||POSTERS[f.t])}')"></div>`:""}<div><div class="tag">TRENDING THIS WEEK</div><h1>${esc(f.t)}</h1><div class="meta">${f.y} · ${f.type.toUpperCase()} · ${f.g.toUpperCase()}</div><p>${esc(DESC[f.t]||"")}</p><button class="btn" onclick="detail(${f.id})">Details</button></div><div class="dots"><span onclick="hs(-1)">&lt;</span>${HERO.map((_,i)=>`<b class="${i==hi?"on":""}" onclick="hi=${i};render()"></b>`).join("")}<span onclick="hs(1)">&gt;</span></div></div>`}
-function hs(d){hi=(hi+d+HERO.length)%HERO.length;render()}
-function render(){
-nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.textContent==view));
-const s=q.value.trim().toLowerCase();let h="";clearInterval(timer);
-if(s){h=`<div class="pad"></div>`+grid(`Results for “${esc(s)}”`,F.filter(f=>f.t.toLowerCase().includes(s)||f.g.toLowerCase().includes(s)||f.type.toLowerCase().includes(s)))}
-else if(view=="Home"){h=hero()+row("Top 10 this week",TOP,1)+(MOODS.map(m=>m).length?`<h2>Movie by mood</h2>${chips("mood",MOODS)}<div class="row" style="margin-top:12px">${F.filter(f=>!sel.mood||f.mood==sel.mood).filter(f=>f.type=="Movie").slice(0,sel.mood?40:12).map(f=>card(f)).join("")}</div>`:"")+row("Hidden gems",GEMS);timer=setInterval(()=>hs(1),6000)}
-else if(view=="Watchlist")h=`<div class="pad"></div>`+grid("Your watchlist",WL.map(i=>F[i]))
-else if(view=="Genre")h=`<div class="pad"></div><h2>Genre</h2>${chips("g",GEN)}<div style="height:14px"></div>`+(sel.g?grid(sel.g,F.filter(f=>f.g==sel.g)):'<div class="empty">Pick a genre, or use search to find any title.</div>')
-else if(view=="Types")h=`<div class="pad"></div><h2>Types</h2>${chips("t",TYP)}<div style="height:14px"></div>`+(sel.t?grid(sel.t,F.filter(f=>f.type==sel.t)):'<div class="empty">Pick a type, or use search to find any title.</div>')
-else if(view=="Updated")h=`<div class="pad"></div>`+grid("Recently updated",[...F].sort((a,b)=>b.y-a.y).slice(0,12))
-else if(view=="Added")h=`<div class="pad"></div>`+grid("Recently added",[...F].reverse().slice(0,12))
-else if(view=="Filter")h=`<div class="pad"></div><h2>Filter</h2>${chips("g",GEN)}<div style="height:10px"></div>${chips("t",TYP)}<div style="height:10px"></div>${chips("mood",MOODS)}<div style="height:14px"></div>`+((sel.g||sel.t||sel.mood)?grid("Matches",F.filter(f=>(!sel.g||f.g==sel.g)&&(!sel.t||f.type==sel.t)&&(!sel.mood||f.mood==sel.mood))):'<div class="empty">Pick a filter, or use search to find any title.</div>');
-main.innerHTML=h}
-function stars(n,id){return `<div class="stars" id="st">${[1,2,3,4,5].map(i=>`<span class="${i<=n?"on":""}" onclick="rate(${id},${i})">★</span>`).join("")}</div>`}
-function rate(id,n){LOGS[id]=Object.assign(LOGS[id]||{},{r:n});store.set("logs",LOGS);detail(id)}
-function detail(id){const f=F[id],L=LOGS[id]||{},w=WL.includes(id);dlg.innerHTML=`<h2 style="margin:0 0 6px;border:0;padding:0;font-size:20px;text-transform:none">${esc(f.t)}</h2><div class="meta" style="color:#9aa">${f.y} · ${f.type} · ${f.g} · ${f.mood}</div><p style="color:#bbb;font-size:13px;line-height:1.4;margin:10px 0">${esc(DESC[f.t]||"")}</p>${stars(L.r||0,id)}<textarea id="rv" rows="3" placeholder="Write a review...">${esc(L.rv||"")}</textarea><div style="display:flex;gap:8px"><button class="btn" onclick="tw(${id})">${w?"Remove from watchlist":"+ Watchlist"}</button><button class="btn" onclick="sv(${id})">Save log</button><button class="btn" onclick="dlg.close()">Close</button></div>`;dlg.showModal()}
-function tw(id){WL=WL.includes(id)?WL.filter(x=>x!=id):[...WL,id];store.set("wl",WL);detail(id)}
-function sv(id){LOGS[id]=Object.assign(LOGS[id]||{},{rv:document.getElementById("rv").value,d:new Date().toISOString().slice(0,10)});store.set("logs",LOGS);dlg.close()}
-function openLog(){dlg.innerHTML=`<h2 style="margin:0 0 8px;border:0;padding:0">Log a film</h2><input id="lt" list="dl" placeholder="Title"><datalist id="dl">${F.map(f=>`<option value="${esc(f.t)}">`).join("")}</datalist><button class="btn" onclick="const f=byT(lt.value);f?detail(f.id):lt.style.borderColor='red'">Continue</button> <button class="btn" onclick="dlg.close()">Cancel</button>`;dlg.showModal()}
+"use strict";
+
+const $ = id => document.getElementById(id);
+const nav = $("nav"), main = $("main"), search = $("search"), dlg = $("dlg"), burger = $("burger");
+
+const BD = typeof BACKDROPS !== "undefined" ? BACKDROPS : {};
+
+const FILMS = [];
+RAW.split("\n").filter(Boolean).forEach(line => {
+  const [genre, type, list] = line.split("|");
+  list.replace("Steins;Gate", "Steins§Gate").split(";").forEach(item => {
+    const cut = item.lastIndexOf(":");
+    FILMS.push({
+      id: FILMS.length,
+      title: item.slice(0, cut).replace("§", ";"),
+      year: +item.slice(cut + 1),
+      genre, type,
+      mood: MOOD[genre],
+      ongoing: ONGOING.includes(item.slice(0, cut).replace("§", ";"))
+    });
+  });
+});
+
+const byTitle = t => FILMS.find(f => f.title === t);
+const pickList = names => names.map(byTitle).filter(Boolean);
+
+const TOP  = pickList(["Inception","The Dark Knight","Parasite","Interstellar","Dune","Oppenheimer","Spirited Away","The Matrix","Breaking Bad","Get Out"]);
+const GEMS = pickList(["Prisoners","It Follows","Past Lives","Pan's Labyrinth","Before Sunrise","Ex Machina","Zodiac","Shaun of the Dead","Princess Mononoke","Free Solo","Moonlight","Heat"]);
+const HERO = pickList(["Dune","Oppenheimer","Spirited Away","Mad Max: Fury Road","The Last of Us","Parasite"]);
+
+const GENRES = [...new Set(FILMS.map(f => f.genre))];
+const TYPES  = [...new Set(FILMS.map(f => f.type))];
+const MOODS  = [...new Set(Object.values(MOOD))];
+const MENU   = ["Home", "Watchlist", "Genre", "Types", "Updated", "Added"];
+
+const store = {
+  get(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } },
+  set(key, val)      { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} }
+};
+let view = "Home", heroIdx = 0, heroTimer = null;
+let filters = {};                       
+let watchlist = store.get("wl", []);
+let logs = store.get("logs", {});     
+
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const hue = s => [...s].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) % 360;
+const fallbackBg = f => `linear-gradient(150deg,hsl(${hue(f.title)},45%,30%),hsl(${(hue(f.title) + 60) % 360},50%,12%))`;
+const desc = f => esc(DESC[f.title] || "");
+
+function card(f, rank = 0) {
+  const url = POSTERS[f.title];
+  return `<button class="card" data-detail="${f.id}">
+    <div class="poster" style="background:${fallbackBg(f)}">
+      ${url ? `<img src="${esc(url)}" alt="" loading="lazy">` : ""}
+      ${rank ? `<div class="badge">TOP ${String(rank).padStart(2, "0")}</div>` : ""}
+      ${url ? "" : `<span>${esc(f.title)}</span>`}
+    </div>
+    <small>${esc(f.title)} · ${f.year}</small>
+  </button>`;
+}
+
+const row = (title, list, ranked) =>
+  list.length ? `<h2>${title}</h2><div class="row">${list.map((f, i) => card(f, ranked ? i + 1 : 0)).join("")}</div>` : "";
+
+const grid = (title, list, emptyMsg = "Nothing here yet.") =>
+  `<h2>${title}</h2>${list.length ? `<div class="grid">${list.map(f => card(f)).join("")}</div>` : `<div class="empty">${emptyMsg}</div>`}`;
+
+const chips = (key, options) =>
+  `<div class="chips">${options.map(o =>
+    `<button class="chip ${filters[key] === o ? "on" : ""}" data-filter="${key}" data-value="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+
+function heroHTML() {
+  const f = HERO[heroIdx], bg = BD[f.title] || POSTERS[f.title];
+  return `<div class="hero" id="hero" style="background-image:${fallbackBg(f)}">
+    ${bg ? `<div class="hero-bg" style="background-image:url('${esc(bg)}')"></div>` : ""}
+    <div class="hero-text">
+      <div class="tag">TRENDING THIS WEEK</div>
+      <h1>${esc(f.title)}</h1>
+      <div class="meta">${f.year} · ${f.type.toUpperCase()} · ${f.genre.toUpperCase()}</div>
+      <p>${desc(f)}</p>
+      <button class="btn" data-detail="${f.id}">Details</button>
+    </div>
+    <div class="dots">
+      <button data-hero="-1" aria-label="Previous">&lt;</button>
+      ${HERO.map((_, i) => `<b class="${i === heroIdx ? "on" : ""}" data-hero-to="${i}"></b>`).join("")}
+      <button data-hero="1" aria-label="Next">&gt;</button>
+    </div>
+  </div>`;
+}
+
+function updateHero() {
+  const el = $("hero");
+  if (el) el.outerHTML = heroHTML();
+}
+function stepHero(d) { heroIdx = (heroIdx + d + HERO.length) % HERO.length; updateHero(); }
+
+const moodRow = () => {
+  const list = FILMS.filter(f => f.type === "Movie" && (!filters.mood || f.mood === filters.mood));
+  return `<h2>Movie by mood</h2>${chips("mood", MOODS)}
+    <div class="row">${list.slice(0, filters.mood ? 40 : 12).map(f => card(f)).join("")}</div>`;
+};
+
+const matches = f => (!filters.genre || f.genre === filters.genre) && (!filters.type || f.type === filters.type) && (!filters.mood || f.mood === filters.mood);
+const PAD = `<div class="pad"></div>`;
+
+const VIEWS = {
+  Home:      () => heroHTML() + row("Top 10 this week", TOP, true) + moodRow() + row("Hidden gems", GEMS),
+  Watchlist: () => PAD + grid("Your watchlist", watchlist.map(i => FILMS[i]), "Open any title and tap + Watchlist."),
+  Genre:     () => PAD + `<h2>Genre</h2>${chips("genre", GENRES)}` + (filters.genre ? grid(filters.genre, FILMS.filter(f => f.genre === filters.genre)) : `<div class="empty">Pick a genre, or search for any title.</div>`),
+  Types:     () => PAD + `<h2>Types</h2>${chips("type", TYPES)}` + (filters.type ? grid(filters.type, FILMS.filter(f => f.type === filters.type)) : `<div class="empty">Pick a type, or search for any title.</div>`),
+  Updated:   () => PAD + grid("Recently updated", [...FILMS].sort((a, b) => b.year - a.year).slice(0, 12)),
+  Added:     () => PAD + grid("Recently added", [...FILMS].reverse().slice(0, 12)),
+  Filter:    () => PAD + `<h2>Filter</h2>${chips("genre", GENRES)}${chips("type", TYPES)}${chips("mood", MOODS)}` +
+                   (filters.genre || filters.type || filters.mood ? grid("Matches", FILMS.filter(matches)) : `<div class="empty">Pick a filter, or search for any title.</div>`)
+};
+
+function render() {
+  clearInterval(heroTimer);
+  nav.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.go === view));
+  const q = search.value.trim().toLowerCase();
+  if (q) {
+    const hits = FILMS.filter(f => [f.title, f.genre, f.type].some(s => s.toLowerCase().includes(q)));
+    main.innerHTML = PAD + grid(`Results for “${esc(q)}”`, hits, "No titles match your search.");
+    return;
+  }
+  main.innerHTML = VIEWS[view]();
+  if (view === "Home") heroTimer = setInterval(() => stepHero(1), 6000);
+}
+
+function go(v) {
+  view = v; filters = {}; search.value = "";
+  setNav(false); render(); scrollTo(0, 0);
+}
+function setNav(open) {
+  nav.classList.toggle("open", open);
+  burger.setAttribute("aria-expanded", open);
+}
+
+const starsHTML = (n, id) =>
+  `<div class="stars">${[1, 2, 3, 4, 5].map(i => `<button class="${i <= n ? "on" : ""}" data-rate="${id}:${i}" aria-label="${i} star${i > 1 ? "s" : ""}">★</button>`).join("")}</div>`;
+
+function detail(id) {
+  const f = FILMS[id], log = logs[id] || {}, inList = watchlist.includes(id);
+  dlg.innerHTML = `
+    <h2>${esc(f.title)}</h2>
+    <div class="meta">${f.year} · ${esc(f.type)} · ${esc(f.genre)} · ${esc(f.mood)}</div>
+    <p class="desc">${desc(f)}</p>
+    ${starsHTML(log.r || 0, id)}
+    <textarea id="review" rows="3" placeholder="Write a review...">${esc(log.rv || "")}</textarea>
+    <div class="actions">
+      <button class="btn" data-wl="${id}">${inList ? "Remove from watchlist" : "+ Watchlist"}</button>
+      <button class="btn" data-save="${id}">Save log</button>
+      <button class="btn" data-close>Close</button>
+    </div>`;
+  if (!dlg.open) dlg.showModal();
+}
+
+function openLog() {
+  dlg.innerHTML = `
+    <h2>Log a film</h2>
+    <input id="logTitle" list="titles" placeholder="Title" autocomplete="off">
+    <datalist id="titles">${FILMS.map(f => `<option value="${esc(f.title)}">`).join("")}</datalist>
+    <div class="actions">
+      <button class="btn" data-continue>Continue</button>
+      <button class="btn" data-close>Cancel</button>
+    </div>`;
+  dlg.showModal();
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-detail],[data-go],[data-filter],[data-hero],[data-hero-to],[data-rate],[data-wl],[data-save],[data-close],[data-continue]");
+  if (!t) { if (!e.target.closest("nav,#burger")) setNav(false); return; }
+  const d = t.dataset;
+
+  if ("detail" in d)  return detail(+d.detail);
+  if ("go" in d)      return go(d.go);
+  if ("filter" in d) {
+    filters[d.filter] = filters[d.filter] === d.value ? null : d.value;
+    const y = scrollY; render(); scrollTo(0, y); return;
+  }
+  if ("hero" in d)    { stepHero(+d.hero); clearInterval(heroTimer); return; }
+  if ("heroTo" in d)  { heroIdx = +d.heroTo; updateHero(); return; }
+  if ("rate" in d) {
+    const [id, n] = d.rate.split(":").map(Number);
+    logs[id] = { ...logs[id], r: n }; store.set("logs", logs); return detail(id);
+  }
+  if ("wl" in d) {
+    const id = +d.wl;
+    watchlist = watchlist.includes(id) ? watchlist.filter(x => x !== id) : [...watchlist, id];
+    store.set("wl", watchlist); detail(id); if (view === "Watchlist") render(); return;
+  }
+  if ("save" in d) {
+    const id = +d.save;
+    logs[id] = { ...logs[id], rv: $("review").value, d: new Date().toISOString().slice(0, 10) };
+    store.set("logs", logs); return dlg.close();
+  }
+  if ("close" in d)   return dlg.close();
+  if ("continue" in d) {
+    const input = $("logTitle"), f = byTitle(input.value.trim());
+    return f ? detail(f.id) : input.classList.add("bad");
+  }
+});
+
+search.addEventListener("input", render);
+burger.addEventListener("click", () => setNav(!nav.classList.contains("open")));
+$("logBtn").addEventListener("click", openLog);
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });   // click backdrop to close
+document.addEventListener("error", e => { if (e.target.tagName === "IMG") e.target.remove(); }, true); // broken posters fall back to gradient
+
+nav.innerHTML = MENU.map(m => `<button data-go="${m}">${m}</button>`).join("") +
+  `<div class="me"><div class="av">${PROFILE.avatar ? `<img src="${esc(PROFILE.avatar)}" alt="">` : esc(PROFILE.name[0])}</div>
+   <div><b>${esc(PROFILE.name)}</b><small>${esc(PROFILE.handle)}</small></div><span>•••</span></div>`;
 render();
