@@ -1,42 +1,74 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wonder 6 | Browse by Genre</title>
-  <link rel="stylesheet" href="../css/GenreStyle.css">
-</head>
-<body>
-  <header class="navbar">
-    <div class="logo">Wonder6</div>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="Genre.html" class="active">Genre</a>
-      <a href="Loginpage.html">Sign In</a>
-    </nav>
-  </header>
+* {
+  box-sizing: border-box;
+}
 
-  <main class="container">
-    <h1>Browse by Genre</h1>
-    <p class="subtitle">Select a genre below to filter movies in our catalog.</p>
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 14px 24px;
+  width: 100%;
+}
 
-    <!-- Genre Filter Buttons -->
-    <div id="genre-buttons" class="genre-bar">
-      <button class="genre-btn active" onclick="filterByGenre('All', this)">All</button>
-      <button class="genre-btn" onclick="filterByGenre('Action', this)">Action</button>
-      <button class="genre-btn" onclick="filterByGenre('Sci-Fi', this)">Sci-Fi</button>
-      <button class="genre-btn" onclick="filterByGenre('Drama', this)">Drama</button>
-      <button class="genre-btn" onclick="filterByGenre('Thriller', this)">Thriller</button>
-      <button class="genre-btn" onclick="filterByGenre('Animation', this)">Animation</button>
-    </div>
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
 
-    <!-- Displays which genre is currently active and how many movies match -->
-    <h2 id="genre-heading">Showing: All Movies (6)</h2>
+.genre-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 24px;
+}
 
-    <!-- Movie Poster Grid -->
-    <div id="genre-movie-grid" class="movie-grid"></div>
-  </main>
+.genre-btn {
+  flex-shrink: 0;
+}
 
-  <script src="../java/GenreScript.js"></script>
-</body>
-</html>
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+  width: 100%;
+}
+
+.movie-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #2a2f3a;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #141820;
+}
+
+.movie-card img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.movie-info {
+  padding: 12px;
+  color: #f3f4f6;
+}
+
+.movie-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.genre-badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  background: #232936;
+  color: #e5e7eb;
+}
