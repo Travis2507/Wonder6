@@ -72,3 +72,25 @@
   background: #232936;
   color: #e5e7eb;
 }
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px 32px;
+}
+
+.genre-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid #2a2f3a;
+  background: #141820;
+  color: #f3f4f6;
+  cursor: pointer;
+}
+
+.genre-btn.active {
+  background: #00e65b;
+  color: #0b0f17;
+  border-color: #00e65b;
+  font-weight: 700;
+}
