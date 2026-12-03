@@ -21,6 +21,14 @@ let logs = store.get("logs", {});
 let watchlist = store.get("wl", []);
 const today = () => new Date().toISOString().slice(0, 10);
 
+// Older ratings/reviews were saved without a date, so the chart ignored them.
+// Give them today's date once so they count.
+{
+  let fixed = false;
+  Object.values(logs).forEach(l => { if (!l.d && (l.r || l.rv)) { l.d = today(); fixed = true; } });
+  if (fixed) store.set("logs", logs);
+}
+
 const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 const hue = s => [...s].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) % 360;
 const fallbackBg = f => `linear-gradient(150deg,hsl(${hue(f.title)},45%,30%),hsl(${(hue(f.title) + 60) % 360},50%,12%))`;
