@@ -1,8 +1,4 @@
-/* ===== POSTER LINKS =====
-   Paste each picture link between the empty quotes, e.g.  "Inception":"https://site.com/inception.jpg",
-   Leave it empty ("") to show a colored placeholder. Keep the comma at the end of each line. ===== */
 const POSTERS={
-// Drama - Movie
 "The Shawshank Redemption":"https://image.tmdb.org/t/p/original/5OWFF1DhvYVQiX1yUrBE9CQqO5t.jpg",
 "Forrest Gump":"https://media.themoviedb.org/t/p/w300_and_h450_face/Cw4hIUIAmSYfK9QfaUW5igp9La.jpg",
 "Parasite":"https://media.themoviedb.org/t/p/w300_and_h450_face/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
@@ -13,7 +9,6 @@ const POSTERS={
 "Oppenheimer":"https://media.themoviedb.org/t/p/w300_and_h450_face/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
 "The Green Mile":"https://media.themoviedb.org/t/p/w300_and_h450_face/8VG8fDNiy50H4FedGwdSVUPoaJe.jpg",
 "The Godfather":"https://media.themoviedb.org/t/p/w300_and_h450_face/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
-// Action - Movie
 "The Dark Knight":"https://media.themoviedb.org/t/p/w300_and_h450_face/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
 "Mad Max: Fury Road":"https://media.themoviedb.org/t/p/w300_and_h450_face/ulcAi4dKpAjHwYGS08vNyx9H6I9.jpg",
 "John Wick":"https://media.themoviedb.org/t/p/w300_and_h450_face/wXqWR7dHncNRbxoEGybEy7QTe9h.jpg",
@@ -24,7 +19,6 @@ const POSTERS={
 "The Matrix":"https://media.themoviedb.org/t/p/w300_and_h450_face/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg",
 "Heat":"https://media.themoviedb.org/t/p/w300_and_h450_face/umSVjVdbVwtx5ryCA2QXL44Durm.jpg",
 "Casino Royale":"https://media.themoviedb.org/t/p/w300_and_h450_face/lMrxYKKhd4lqRzwUHAy5gcx9PSO.jpg",
-// Sci-Fi - Movie
 "Inception":"https://media.themoviedb.org/t/p/w300_and_h450_face/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg",
 "Interstellar":"https://media.themoviedb.org/t/p/w300_and_h450_face/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
 "Blade Runner 2049":"https://media.themoviedb.org/t/p/w300_and_h450_face/d8IKBDXQvj3d6clsjqydT4xcw14.jpg",
@@ -35,7 +29,6 @@ const POSTERS={
 "Alien":"https://media.themoviedb.org/t/p/w300_and_h450_face/vfrQk5IPloGg1v9Rzbh2Eg3VGyM.jpg",
 "Back to the Future":"https://media.themoviedb.org/t/p/w300_and_h450_face/vN5B5WgYscRGcQpVhHl6p9DDTP0.jpg",
 "Everything Everywhere All at Once":"https://media.themoviedb.org/t/p/w300_and_h450_face/u68AjlvlutfEIcpmbYpKcdi09ut.jpg",
-// Horror - Movie
 "Get Out":"https://www.themoviedb.org/t/p/w600_and_h900_face/tFXcEccSQMf3lfhfXKSU9iRBpa3.jpg",
 "Hereditary":"https://media.themoviedb.org/t/p/w300_and_h450_face/4GFPuL14eXi66V96xBWY73Y9PfR.jpg",
 "The Shining":"https://media.themoviedb.org/t/p/w300_and_h450_face/uAR0AWqhQL1hQa69UDEbb2rE5Wx.jpg",
@@ -44,7 +37,6 @@ const POSTERS={
 "The Conjuring":"https://media.themoviedb.org/t/p/w300_and_h450_face/wVYREutTvI2tmxr6ujrHT704wGF.jpg",
 "Psycho":"https://media.themoviedb.org/t/p/w300_and_h450_face/yz4QVqPx3h1hD1DfqqQkCq3rmxW.jpg",
 "It Follows":"https://media.themoviedb.org/t/p/w300_and_h450_face/iwnQ1JH1wdWrGYkgWySptJ5284A.jpg",
-// Comedy - Movie
 "Superbad":"https://media.themoviedb.org/t/p/w300_and_h450_face/ek8e8txUyUwd2BNqj6lFEerJfbq.jpg",
 "The Grand Budapest Hotel":"https://www.themoviedb.org/t/p/w600_and_h900_face/eWdyYQreja6JGCzqHWXpWHDrrPo.jpg",
 "Knives Out":"https://media.themoviedb.org/t/p/w300_and_h450_face/pThyQovXQrw2m0s9x82twj48Jq4.jpg",
@@ -53,21 +45,18 @@ const POSTERS={
 "The Big Lebowski":"https://media.themoviedb.org/t/p/w300_and_h450_face/3bv6WAp6BSxxYvB5ozKFUYuRA8C.jpg",
 "Mean Girls":"https://media.themoviedb.org/t/p/w300_and_h450_face/2ZkuQXvVhh45uSvkBej4S7Ix1NJ.jpg",
 "Shaun of the Dead":"https://media.themoviedb.org/t/p/w300_and_h450_face/dgXPhzNJH8HFTBjXPB177yNx6RI.jpg",
-// Romance - Movie
 "La La Land":"https://media.themoviedb.org/t/p/w300_and_h450_face/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg",
 "Pride & Prejudice":"https://media.themoviedb.org/t/p/w300_and_h450_face/7od3Mob2qu5lL1l5RsdV6xuEquw.jpg",
 "Eternal Sunshine of the Spotless Mind":"https://media.themoviedb.org/t/p/w300_and_h450_face/5MwkWH9tYHv3mV9OdYTMR5qreIz.jpg",
 "Before Sunrise":"https://media.themoviedb.org/t/p/w300_and_h450_face/kf1Jb1c2JAOqjuzA3H4oDM263uB.jpg",
 "The Notebook":"https://media.themoviedb.org/t/p/w300_and_h450_face/rNzQyW4f8B8cQeg7Dgj3n6eT5k9.jpg",
 "Past Lives":"https://media.themoviedb.org/t/p/w300_and_h450_face/k3waqVXSnvCZWfJYNtdamTgTtTA.jpg",
-// Thriller - Movie
 "Se7en":"https://media.themoviedb.org/t/p/w300_and_h450_face/191nKfP0ehp3uIvWqgPbFmI4lv9.jpg",
 "Gone Girl":"https://media.themoviedb.org/t/p/w300_and_h450_face/ts996lKsxvjkO2yiYG0ht4qAicO.jpg",
 "Prisoners":"https://media.themoviedb.org/t/p/w300_and_h450_face/uhviyknTT5cEQXbn6vWIqfM4vGm.jpg",
 "Shutter Island":"https://media.themoviedb.org/t/p/w300_and_h450_face/nrmXQ0zcZUL8jFLrakWc90IR8z9.jpg",
 "No Country for Old Men":"https://media.themoviedb.org/t/p/w300_and_h450_face/6d5XOczc226jECq0LIX0siKtgHR.jpg",
 "Zodiac":"https://media.themoviedb.org/t/p/w300_and_h450_face/6YmeO4pB7XTh8P8F960O1uA14JO.jpg",
-// Animation - Movie
 "Spirited Away":"https://media.themoviedb.org/t/p/w300_and_h450_face/jUo8cNmU400WtZiJss45HNXlQ2e.jpg",
 "Spider-Man: Into the Spider-Verse":"https://media.themoviedb.org/t/p/w300_and_h450_face/iiZZdoQBEYBv6id8su7ImL0oCbD.jpg",
 "Toy Story":"https://media.themoviedb.org/t/p/w300_and_h450_face/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg",
@@ -75,13 +64,11 @@ const POSTERS={
 "Your Name":"https://media.themoviedb.org/t/p/w300_and_h450_face/vfJFJPepRKapMd5G2ro7klIRysq.jpg",
 "WALL-E":"https://media.themoviedb.org/t/p/w300_and_h450_face/hbhFnRzzg6ZDmm8YAmxBnQpQIPh.jpg",
 "Coco":"https://media.themoviedb.org/t/p/w300_and_h450_face/6Ryitt95xrO8KXuqRGm1fUuNwqF.jpg",
-// Fantasy - Movie
 "The Fellowship of the Ring":"https://media.themoviedb.org/t/p/w300_and_h450_face/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg",
 "Harry Potter and the Prisoner of Azkaban":"https://media.themoviedb.org/t/p/w94_and_h141_face/aWxwnYoe8p2d2fcxOqtvAtJ72Rw.jpg",
 "Pan's Labyrinth":"https://media.themoviedb.org/t/p/w94_and_h141_face/khBQ6nN5FLfg9XgPXIZDkABJjqo.jpg",
 "Princess Mononoke":"https://media.themoviedb.org/t/p/w94_and_h141_face/cMYCDADoLKLbB83g4WnJegaZimC.jpg",
 "The Princess Bride":"https://media.themoviedb.org/t/p/w94_and_h141_face/2FC9L9MrjBoGHYjYZjdWQdopVYb.jpg",
-// Drama - Series
 "Breaking Bad":"https://media.themoviedb.org/t/p/w94_and_h141_face/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg",
 "Game of Thrones":"https://media.themoviedb.org/t/p/w94_and_h141_face/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg",
 "Succession":"https://media.themoviedb.org/t/p/w94_and_h141_face/z0XiwdrCQ9yVIr4O0pxzaAYRxdW.jpg",
@@ -92,33 +79,28 @@ const POSTERS={
 "The Wire":"https://media.themoviedb.org/t/p/w94_and_h141_face/4lbclFySvugI51fwsyxBTOm4DqK.jpg",
 "Fleabag":"https://media.themoviedb.org/t/p/w94_and_h141_face/vFn0nLPcIggPH5LTWWaJ2hcsGlc.jpg",
 "Shogun":"https://media.themoviedb.org/t/p/w94_and_h141_face/7O4iVfOMQmdCSxhOg1WnzG1AgYT.jpg",
-// Sci-Fi - Series
 "Stranger Things":"https://media.themoviedb.org/t/p/w94_and_h141_face/uOOtwVbSr4QDjAGIifLDwpb2Pdl.jpg",
 "The Last of Us":"https://media.themoviedb.org/t/p/w94_and_h141_face/dmo6TYuuJgaYinXBPjrgG9mB5od.jpg",
 "Black Mirror":"https://media.themoviedb.org/t/p/w94_and_h141_face/seN6rRfN0I6n8iDXjlSMk1QjNcq.jpg",
 "Squid Game":"https://media.themoviedb.org/t/p/w94_and_h141_face/1QdXdRYfktUSONkl1oD5gc6Be0s.jpg",
 "Arcane":"https://media.themoviedb.org/t/p/w94_and_h141_face/87C0wecB8bHb1PsrKBI4kJiEkgV.jpg",
-// Action - Anime
 "Attack on Titan":"https://media.themoviedb.org/t/p/w94_and_h141_face/hTP1DtLGFamjfu8WqjnuQdP1n4i.jpg",
 "Demon Slayer":"https://media.themoviedb.org/t/p/w94_and_h141_face/fWVSwgjpT2D78VUh6X8UBd2rorW.jpg",
 "Jujutsu Kaisen":"https://media.themoviedb.org/t/p/w94_and_h141_face/23oJaeBh0FDk2mQ2P240PU9Xxfh.jpg",
 "One Piece":"https://media.themoviedb.org/t/p/w94_and_h141_face/dB4EDhre2dsC2kxYDavyKWqLQwi.jpg",
 "Naruto":"https://media.themoviedb.org/t/p/w94_and_h141_face/xppeysfvDKVx775MFuH8Z9BlpMk.jpg",
 "Hunter x Hunter":"https://media.themoviedb.org/t/p/w94_and_h141_face/i2EEr2uBvRlAwJ8d8zTG2Y19mIa.jpg",
-// Thriller - Anime
 "Death Note":"https://media.themoviedb.org/t/p/w94_and_h141_face/tCZFfYTIwrR7n94J6G14Y4hAFU6.jpg",
 "Steins;Gate":"https://media.themoviedb.org/t/p/w94_and_h141_face/96R4bV7dB8ramaWceNKsxvJgCUd.jpg",
-// Fantasy - Anime
 "Fullmetal Alchemist: Brotherhood":"https://media.themoviedb.org/t/p/w94_and_h141_face/E30Nc9LgoGJyN9q7qI7scJUKCd.jpg",
 "Cowboy Bebop":"https://media.themoviedb.org/t/p/w94_and_h141_face/xDiXDfZwC6XYC6fxHI1jl3A3Ill.jpg",
-// Documentary - Documentary
 "Planet Earth II":"https://media.themoviedb.org/t/p/w94_and_h141_face/bNcNxUtZ520d5de5s78onoiSiwQ.jpg",
 "The Social Dilemma":"https://media.themoviedb.org/t/p/w94_and_h141_face/jcaM6V2tCtu6iMHDsGLBUbaYgYp.jpg",
 "Free Solo":"https://media.themoviedb.org/t/p/w94_and_h141_face/v4QfYZMACODlWul9doN9RxE99ag.jpg",
 "My Octopus Teacher":"https://media.themoviedb.org/t/p/w94_and_h141_face/hvTVZb7hBC8tZAGoEhH5eiMJu2B.jpg",
 "13th":"https://media.themoviedb.org/t/p/w94_and_h141_face/nKiGQ9UOgUw8sw7sPO0dQogg6l8.jpg",
 };
-/* ===== DATABASE: 100 titles. Genre|Type|Title:Year;... ===== */
+
 const RAW=`Drama|Movie|The Shawshank Redemption:1994;Forrest Gump:1994;Parasite:2019;Whiplash:2014;Fight Club:1999;Schindler's List:1993;Moonlight:2016;Oppenheimer:2023;The Green Mile:1999;The Godfather:1972
 Action|Movie|The Dark Knight:2008;Mad Max: Fury Road:2015;John Wick:2014;Gladiator:2000;Die Hard:1988;Top Gun: Maverick:2022;Mission: Impossible - Fallout:2018;The Matrix:1999;Heat:1995;Casino Royale:2006
 Sci-Fi|Movie|Inception:2010;Interstellar:2014;Blade Runner 2049:2017;Dune:2021;Arrival:2016;Ex Machina:2014;The Martian:2015;Alien:1979;Back to the Future:1985;Everything Everywhere All at Once:2022
