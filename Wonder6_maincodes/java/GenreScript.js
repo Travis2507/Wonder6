@@ -38,7 +38,7 @@ function filterByGenre(selectedGenre, clickedButton) {
 
   // Update the heading counter and re-render the movie cards
   document.getElementById("genre-heading").textContent =
-    Showing: ${selectedGenre} Movies (${filtered.length});
+  `Showing: ${selectedGenre} Movies (${filtered.length})`;
 
   displayGenreMovies(filtered);
 }
