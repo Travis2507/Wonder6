@@ -1,8 +1,10 @@
+/* Full-screen background & dark readability overlay */
 .background {
   position: fixed;
   inset: 0;
   z-index: -2;
   overflow: hidden;
+  background: #090b10;
 }
 
 .background img {
@@ -16,5 +18,49 @@
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: rgba(0, 0, 0, 0.55);
+  background: radial-gradient(circle at center, rgba(10, 12, 18, 0.72) 0%, rgba(5, 7, 11, 0.88) 100%);
+}
+
+/* Centered hero text & purple pill CTA */
+.hero-content {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  color: #ffffff;
+}
+
+.hero-content h1,
+.hero-content p {
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.35;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+  margin: 0;
+}
+
+.see-movies-btn {
+  margin-top: 22px;
+  padding: 12px 34px;
+  border-radius: 999px;
+  border: 2px solid #7c2ae8;
+  background: #6a1b9a;
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.see-movies-btn:hover {
+  background: #7e22ce;
+  color: #ffffff;
+  transform: translateY(-1px);
 }
