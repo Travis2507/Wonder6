@@ -30,11 +30,27 @@ body {
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
   font-size: 1.5rem;
   font-weight: 800;
   letter-spacing: 0.05em;
   color: #ffffff;
   text-transform: uppercase;
+}
+
+.logo::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  background-image: url("../Photos/logo.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
 .navbar nav {
