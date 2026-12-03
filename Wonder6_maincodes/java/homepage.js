@@ -128,6 +128,7 @@ function render() {
 }
 
 function go(v) {
+  if (v === "Updated") { location.href = "updated.html"; return; }
   view = v; filters = {}; search.value = "";
   setNav(false); render(); scrollTo(0, 0);
 }
@@ -182,7 +183,8 @@ document.addEventListener("click", e => {
   if ("heroTo" in d)  { heroIdx = +d.heroTo; updateHero(); return; }
   if ("rate" in d) {
     const [id, n] = d.rate.split(":").map(Number);
-    logs[id] = { ...logs[id], r: n }; store.set("logs", logs); return detail(id);
+    logs[id] = { ...logs[id], r: n, d: logs[id]?.d || new Date().toISOString().slice(0, 10) };
+    store.set("logs", logs); return detail(id);
   }
   if ("wl" in d) {
     const id = +d.wl;
@@ -210,4 +212,8 @@ document.addEventListener("error", e => { if (e.target.tagName === "IMG") e.targ
 nav.innerHTML = MENU.map(m => `<button data-go="${m}">${m}</button>`).join("") +
   `<div class="me"><div class="av">${PROFILE.avatar ? `<img src="${esc(PROFILE.avatar)}" alt="">` : esc(PROFILE.name[0])}</div>
    <div><b>${esc(PROFILE.name)}</b><small>${esc(PROFILE.handle)}</small></div><span>•••</span></div>`;
+const params = new URLSearchParams(location.search);
+const wantView = params.get("view"), wantQ = params.get("q");
+if (wantView && VIEWS[wantView]) view = wantView;
+if (wantQ) search.value = wantQ;
 render();
