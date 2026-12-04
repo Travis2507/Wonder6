@@ -7,27 +7,21 @@
 
     <title>Wonder 6 | Discover Films</title>
 
-    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/Styles.css">
 
-    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-
-<body>
+    <script type="module" src = " firebaseauth.js"></script>
+<body class="landing-page">
 
     <main class="landing-hero">
 
-        <!-- Background Image -->
-        <img class="Background" 
-             src="../Photos/BG.png" 
+        <img class="Background"
+             src="../Photos/BG.png"
              alt="Movie background">
 
-        <!-- Dark Overlay -->
         <div class="dark-overlay"></div>
 
-     
-
-        <!-- Main Text -->
         <section class="Text position-absolute top-50 start-50 translate-middle text-center">
 
             <p class="eyebrow">
@@ -38,18 +32,51 @@
             <h1>SAVE THOSE YOU WANT TO SEE.</h1>
             <h1>TELL YOUR FRIENDS WHAT'S GOOD.</h1>
 
-            <a href="home.html" class="btn btn-primary mt-4">
+            <a href="loginpage.html" class="btn btn-primary mt-4">
                 SEE MOVIES
             </a>
 
         </section>
 
-        <!-- Footer -->
         <p class="landing-footer">
             A little place for people who love stories.
         </p>
 
     </main>
+
+<script type="module">
+  import { initializeApp, getApps, getApp }
+    from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+  import { getAuth }
+    from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+  import { getFirestore }
+    from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCnWhWjXV_aUR3V1coE1fPmJ1UEhA7m0dc",
+    authDomain: "wonder6-7cc49.firebaseapp.com",
+    projectId: "wonder6-7cc49",
+    storageBucket: "wonder6-7cc49.firebasestorage.app",
+    messagingSenderId: "478265573233",
+    appId: "1:478265573233:web:62941c5256a2bf46d280d0"
+  };
+
+  // Initialize Firebase
+  const app = getApps().length
+    ? getApp()
+    : initializeApp(firebaseConfig);
+
+  // Initialize services
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  console.log("Firebase connected!");
+  console.log("Authentication:", auth);
+  console.log("Firestore:", db);
+</script>
+
 
 </body>
 </html>
